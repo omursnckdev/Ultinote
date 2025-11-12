@@ -148,6 +148,25 @@ struct NoteCard: View {
                         .font(LeafTheme.roundedFont(size: 14, weight: .regular))
                         .foregroundColor(LeafTheme.earthyGreen)
                         .lineLimit(2)
+
+                    // Tags Display
+                    if !note.tags.isEmpty {
+                        ScrollView(.horizontal, showsIndicators: false) {
+                            HStack(spacing: 6) {
+                                ForEach(note.tags, id: \.self) { tag in
+                                    Text("#\(tag)")
+                                        .font(LeafTheme.roundedFont(size: 11, weight: .medium))
+                                        .foregroundColor(.white)
+                                        .padding(.horizontal, 8)
+                                        .padding(.vertical, 4)
+                                        .background(
+                                            Capsule()
+                                                .fill(LeafTheme.earthyGreen.opacity(0.8))
+                                        )
+                                }
+                            }
+                        }
+                    }
                 }
 
                 Spacer()

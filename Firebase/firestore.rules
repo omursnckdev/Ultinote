@@ -49,6 +49,25 @@ service cloud.firestore {
         // Allow delete only if user is owner
         allow delete: if isSignedIn() && isOwner(userId);
       }
+
+      // Folders collection within user document
+      match /folders/{folderId} {
+        // Allow read if user is owner
+        allow read: if isSignedIn() && isOwner(userId);
+
+        // Allow create if user is owner
+        allow create: if isSignedIn() &&
+          isOwner(userId) &&
+          request.resource.data.ownerId == request.auth.uid;
+
+        // Allow update if user is owner
+        allow update: if isSignedIn() &&
+          isOwner(userId) &&
+          request.resource.data.ownerId == resource.data.ownerId;
+
+        // Allow delete only if user is owner
+        allow delete: if isSignedIn() && isOwner(userId);
+      }
     }
   }
 }

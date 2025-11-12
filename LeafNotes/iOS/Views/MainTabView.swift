@@ -9,6 +9,7 @@ import SwiftUI
 
 struct MainTabView: View {
     @EnvironmentObject var notesService: NotesService
+    @EnvironmentObject var foldersService: FoldersService
     @StateObject private var viewModel: NotesViewModel
 
     init() {
@@ -21,6 +22,11 @@ struct MainTabView: View {
             NotesListView(viewModel: viewModel)
                 .tabItem {
                     Label("Notes", systemImage: "note.text")
+                }
+
+            FolderListView()
+                .tabItem {
+                    Label("Folders", systemImage: "folder.fill")
                 }
 
             SharedNotesView(viewModel: viewModel)

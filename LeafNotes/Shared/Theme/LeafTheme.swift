@@ -2,13 +2,73 @@
 //  LeafTheme.swift
 //  LeafNotes
 //
-//  Olive Garden Feast Color Palette
+//  Olive Garden Feast Color Palette with Dark Mode Support
 //
 
 import SwiftUI
 
+// MARK: - Theme Manager
+
+@MainActor
+class ThemeManager: ObservableObject {
+    @Published var isDarkMode: Bool {
+        didSet {
+            UserDefaults.standard.set(isDarkMode, forKey: "isDarkMode")
+        }
+    }
+
+    init() {
+        self.isDarkMode = UserDefaults.standard.bool(forKey: "isDarkMode")
+    }
+
+    func toggleTheme() {
+        isDarkMode.toggle()
+    }
+}
+
+// MARK: - Color Scheme Protocol
+
+protocol ColorScheme {
+    var background: Color { get }
+    var cardBackground: Color { get }
+    var primaryText: Color { get }
+    var secondaryText: Color { get }
+    var primaryButton: Color { get }
+    var secondaryButton: Color { get }
+    var accent: Color { get }
+    var shadow: Color { get }
+}
+
+// MARK: - Light Theme
+
+struct LightColorScheme: ColorScheme {
+    let background = Color(hex: "FEFAE0")        // Cream
+    let cardBackground = Color.white
+    let primaryText = Color(hex: "283618")       // Deep Olive
+    let secondaryText = Color(hex: "606C38")     // Earthy Green
+    let primaryButton = Color(hex: "DDA15E")     // Golden Sand
+    let secondaryButton = Color(hex: "606C38")   // Earthy Green
+    let accent = Color(hex: "BC6C25")            // Burnt Amber
+    let shadow = Color(hex: "606C38")            // Earthy Green
+}
+
+// MARK: - Dark Theme
+
+struct DarkColorScheme: ColorScheme {
+    let background = Color(hex: "1A1F14")        // Dark Olive
+    let cardBackground = Color(hex: "283618")    // Deep Olive
+    let primaryText = Color(hex: "FEFAE0")       // Cream
+    let secondaryText = Color(hex: "DDA15E")     // Golden Sand
+    let primaryButton = Color(hex: "DDA15E")     // Golden Sand
+    let secondaryButton = Color(hex: "606C38")   // Earthy Green
+    let accent = Color(hex: "BC6C25")            // Burnt Amber
+    let shadow = Color.black                     // Pure Black
+}
+
+// MARK: - Theme Access
+
 struct LeafTheme {
-    // MARK: - Colors
+    // MARK: - Legacy Colors (for backwards compatibility)
 
     /// Cream background (#FEFAE0)
     static let cream = Color(hex: "FEFAE0")
@@ -24,6 +84,36 @@ struct LeafTheme {
 
     /// Earthy Green secondary UI (#606C38)
     static let earthyGreen = Color(hex: "606C38")
+
+    // MARK: - Dynamic Colors (Theme-aware)
+
+    static func background(isDarkMode: Bool) -> Color {
+        isDarkMode ? DarkColorScheme().background : LightColorScheme().background
+    }
+
+    static func cardBackground(isDarkMode: Bool) -> Color {
+        isDarkMode ? DarkColorScheme().cardBackground : LightColorScheme().cardBackground
+    }
+
+    static func primaryText(isDarkMode: Bool) -> Color {
+        isDarkMode ? DarkColorScheme().primaryText : LightColorScheme().primaryText
+    }
+
+    static func secondaryText(isDarkMode: Bool) -> Color {
+        isDarkMode ? DarkColorScheme().secondaryText : LightColorScheme().secondaryText
+    }
+
+    static func primaryButton(isDarkMode: Bool) -> Color {
+        isDarkMode ? DarkColorScheme().primaryButton : LightColorScheme().primaryButton
+    }
+
+    static func accent(isDarkMode: Bool) -> Color {
+        isDarkMode ? DarkColorScheme().accent : LightColorScheme().accent
+    }
+
+    static func shadow(isDarkMode: Bool) -> Color {
+        isDarkMode ? DarkColorScheme().shadow : LightColorScheme().shadow
+    }
 
     // MARK: - Typography
 
