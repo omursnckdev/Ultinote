@@ -17,6 +17,7 @@ struct Note: Identifiable, Codable, Equatable {
     var timestamp: Date
     var isPinned: Bool
     var tags: [String]
+    var folderId: String?
 
     enum CodingKeys: String, CodingKey {
         case id
@@ -27,6 +28,7 @@ struct Note: Identifiable, Codable, Equatable {
         case timestamp
         case isPinned
         case tags
+        case folderId
     }
 
     init(id: String? = nil,
@@ -36,7 +38,8 @@ struct Note: Identifiable, Codable, Equatable {
          sharedWith: [String] = [],
          timestamp: Date = Date(),
          isPinned: Bool = false,
-         tags: [String] = []) {
+         tags: [String] = [],
+         folderId: String? = nil) {
         self.id = id
         self.title = title
         self.content = content
@@ -45,6 +48,7 @@ struct Note: Identifiable, Codable, Equatable {
         self.timestamp = timestamp
         self.isPinned = isPinned
         self.tags = tags
+        self.folderId = folderId
     }
 
     // MARK: - Computed Properties
@@ -82,6 +86,10 @@ struct Note: Identifiable, Codable, Equatable {
             dict["id"] = id
         }
 
+        if let folderId = folderId {
+            dict["folderId"] = folderId
+        }
+
         return dict
     }
 
@@ -96,6 +104,7 @@ struct Note: Identifiable, Codable, Equatable {
         let timestamp = (dict["timestamp"] as? Timestamp)?.dateValue() ?? Date()
         let isPinned = dict["isPinned"] as? Bool ?? false
         let tags = dict["tags"] as? [String] ?? []
+        let folderId = dict["folderId"] as? String
 
         return Note(
             id: id,
@@ -105,7 +114,8 @@ struct Note: Identifiable, Codable, Equatable {
             sharedWith: sharedWith,
             timestamp: timestamp,
             isPinned: isPinned,
-            tags: tags
+            tags: tags,
+            folderId: folderId
         )
     }
 }
